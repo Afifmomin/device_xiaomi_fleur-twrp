@@ -1,6 +1,11 @@
 import /init.microtrust.rc
 
+on early-init
+    # Avoid delay for vblank disable from DRM
+    write /sys/module/drm/parameters/vblankoffdelay -1
+
 on init
+    write /proc/sys/kernel/hung_task_timeout_secs 0
     export LD_LIBRARY_PATH /system/lib64:/vendor/lib64:/vendor/lib64/hw:/system/lib64/hw
     wait /dev/block/platform/11270000.ufshci 2
     symlink /dev/block/platform/11270000.ufshci /dev/block/platform/bootdevice
